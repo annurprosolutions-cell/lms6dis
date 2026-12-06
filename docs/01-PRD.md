@@ -1,5 +1,5 @@
 # PRD: RuzPrompt LMS
-Tarikh: 06/12/2026 | Versi: 1.0 | Pemilik: Dr. Ruz (RuzPrompt), annurprosolutions@gmail.com
+Tarikh: 06/12/2026 | Versi: 1.0 | Pemilik: Dr. Ruz (RuzPrompt), annurprosolutions@gmail.com 1
 
 ## 1. Overview
 RuzPrompt LMS ialah laman kelas dalam talian percuma untuk latihan AI dan SME. Orang awam yang ada akaun Gmail boleh daftar, tonton kuliah video, buka nota PDF, bertanya soalan, jawab kuiz dan dapat sijil. Sistem dibina atas templat skill `lms-percuma` (jangan tulis semula dari kosong), ditambah kuiz, tema hitam emas dan pembaikan privasi/keselamatan.
