@@ -1,0 +1,33 @@
+# Konfigurasi Worker. Tiga nilai bertanda TUKAR mesti diisi sebelum deploy pertama (lihat PANDUAN dalam skill).
+name = "ruzprompt-lms"                 # TUKAR: nama Worker (huruf kecil, nombor, sempang). Jadi sebahagian alamat workers.dev
+main = "src/worker.js"
+compatibility_date = "2026-10-01"
+
+# Fail statik dalam public/. Worker hanya dijalankan untuk laluan API, log masuk dan halaman pelayan.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*", "/auth/*", "/artikel", "/artikel/*", "/sitemap.xml", "/robots.txt", "/media/*", "/sijil/*", "/privasi"]
+
+# Bukan rahsia. Sistem ini tidak memerlukan sebarang rahsia (secret).
+[vars]
+GOOGLE_CLIENT_ID = ""             # TUKAR: Client ID daripada Google Cloud (berakhir .apps.googleusercontent.com)
+ADMIN_EMELS = "annurprosolutions@gmail.com"                  # TUKAR: emel Google pemilik (admin utama). Lebih seorang: pisahkan dengan koma
+SITE_URL = ""                     # Pilihan: alamat domain sendiri (contoh https://kelassaya.com). Kosong = alamat semasa
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ruzprompt-lms"        # nama pangkalan data D1 yang dicipta di dashboard
+database_id = ""                  # TUKAR: Database ID daripada dashboard D1 (bukan rahsia)
+
+# PILIHAN (perlu daftar kad di Cloudflare walaupun percuma): storan R2 untuk nota PDF, logo, gambar artikel dan
+# sandaran harian. Buang tanda # pada baris di bawah selepas bucket dicipta. Tanpa R2, ciri lain tetap berfungsi.
+# [[r2_buckets]]
+# binding = "NOTA"
+# bucket_name = "lms-saya-fail"
+#
+# [triggers]
+# crons = ["17 18 * * *"]         # sandaran D1 ke R2 setiap hari 02:17 waktu Malaysia
+
+[observability]
+enabled = true

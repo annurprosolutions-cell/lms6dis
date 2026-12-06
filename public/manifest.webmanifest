@@ -1,0 +1,70 @@
+{
+  "name": "RuzPrompt",
+  "short_name": "RuzPrompt",
+  "description": "Platform pembelajaran dalam talian.",
+  "lang": "ms",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#E9F1ED",
+  "theme_color": "#0B6B4F",
+  "icons": [
+    {
+      "src": "/ikon/ikon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/ikon/ikon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/ikon/ikon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "/",
+  "categories": [
+    "education"
+  ],
+  "shortcuts": [
+    {
+      "name": "Kuliah saya",
+      "short_name": "Kuliah",
+      "url": "/#/kuliah",
+      "icons": [
+        {
+          "src": "/ikon/ikon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Artikel",
+      "url": "/artikel",
+      "icons": [
+        {
+          "src": "/ikon/ikon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Akaun",
+      "url": "/#/akaun",
+      "icons": [
+        {
+          "src": "/ikon/ikon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}
