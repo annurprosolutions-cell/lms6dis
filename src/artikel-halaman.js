@@ -38,7 +38,7 @@ ${noindex ? '<meta name="robots" content="noindex, nofollow">' : '<meta name="ro
 <meta property="og:url" content="${h(kanonik)}">
 <meta property="og:image" content="${h(gambarOg)}">
 <meta name="twitter:card" content="${gambar ? 'summary_large_image' : 'summary'}">
-<meta name="theme-color" content="${(WARNA[laman.warna] || WARNA.hijau).brand}">
+<meta name="theme-color" content="${(WARNA[laman.warna] || WARNA.emas).brand}">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="${h(laman.nama)}">
 <link rel="icon" href="/ikon/ikon-192.png" type="image/png">

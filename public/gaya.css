@@ -407,6 +407,29 @@ a.course:hover .thumb>div:first-child{transform:scale(1.07)}
 :root[data-warna=ungu]{--brand:#6D28D9;--accent:#6B2BCB;--accent-strong:#5420A3;--accent-soft:#F0E9FC;--app-bg:#EFEAF8;--surface-2:#F8F5FD;--line:#E7E1F2;--line-strong:#D3C8EA;--navy-card-a:#4C1D95;--navy-card-b:#1E0B3F;--night:#0C0618;--night-2:#1A0E30;--ink:#1A1328;--ink-2:#5D5470;--ink-3:#9389A6}
 :root[data-warna=marun]{--brand:#8B1E3F;--accent:#8E2142;--accent-strong:#6E1832;--accent-soft:#F8E8ED;--app-bg:#F4E9EC;--surface-2:#FBF6F7;--line:#EFE2E6;--line-strong:#E0C7CF;--navy-card-a:#6B1730;--navy-card-b:#2A0812;--night:#12040A;--night-2:#240A14;--ink:#22141A;--ink-2:#66525A;--ink-3:#9E8A92}
 :root[data-warna=arang]{--brand:#1F2937;--accent:#2B3644;--accent-strong:#111827;--accent-soft:#ECEEF1;--app-bg:#ECEEF0;--surface-2:#F7F8F9;--line:#E3E6EA;--line-strong:#CDD2D9;--navy-card-a:#273244;--navy-card-b:#0B1018;--night:#06080B;--night-2:#111722;--ink:#111827;--ink-2:#4B5563;--ink-3:#8B93A1}
+:root[data-warna=emas]{--brand:#FFC800;--accent:#7A5C0F;--accent-strong:#5C450A;--accent-soft:#F7EFD6;--gold:#D4AF37;--gold-soft:#FBF4DC;--gold-line:#E6CE96;--app-bg:#F5F2EA;--surface-2:#FBF9F4;--line:#EAE4D4;--line-strong:#D8CFB5;--navy-card-a:#2A2310;--navy-card-b:#0D0B05;--night:#080705;--night-2:#14110A;--ink:#17140D;--ink-2:#5A5446;--ink-3:#736C5D;--font-display:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif}
+/* Hitam emas: header kuning pepejal, hero hitam, nombor dalam kotak kuning, tajuk sans tebal (terinspirasi susun atur rujukan, bukan salinan) */
+:root[data-warna=emas] h1,:root[data-warna=emas] h2,:root[data-warna=emas] .hero h1,:root[data-warna=emas] .auth-copy h1{font-family:var(--font-display);font-weight:800;letter-spacing:-.025em}
+:root[data-warna=emas] .topbar{background:var(--brand);box-shadow:0 2px 0 rgba(0,0,0,.06)}
+:root[data-warna=emas] .topbar .brand,:root[data-warna=emas] .topbar .brand-name{color:#111;font-weight:800}
+:root[data-warna=emas] .mark{background:#111}
+:root[data-warna=emas] .mark svg *{stroke:#FFC800}
+:root[data-warna=emas] .topbar .navpills{background:rgba(0,0,0,.08);border-color:transparent}
+:root[data-warna=emas] .topbar .navpills button{color:#2A2310;font-weight:700}
+:root[data-warna=emas] .topbar .navpills button:hover{color:#000}
+:root[data-warna=emas] .topbar .navpills button[aria-selected="true"]{background:#111;color:#FFC800}
+:root[data-warna=emas] .topbar .btn.primary{background:#111;color:#FFC800}
+:root[data-warna=emas] .topbar .btn.primary:hover{background:#000;box-shadow:none}
+:root[data-warna=emas] .topbar .btn:not(.primary){color:#111}
+:root[data-warna=emas] .hero .btn.primary{background:var(--brand);color:#111;font-weight:700}
+:root[data-warna=emas] .hero .btn.primary:hover{background:var(--gold);box-shadow:0 12px 24px -12px rgba(255,200,0,.6)}
+:root[data-warna=emas] .btn.primary:hover{box-shadow:0 12px 24px -12px rgba(122,92,15,.7)}
+:root[data-warna=emas] .hero .rule{background:var(--brand)}
+:root[data-warna=emas] .hero-stats b{display:inline-block;background:var(--brand);color:#111;padding:2px 12px;border-radius:6px;font-weight:800;font-size:26px;margin-bottom:6px}
+:root[data-warna=emas] .hero-stats span{color:#C9C2AE}
+:root[data-warna=emas] .hero-lede{color:#CFC8B4}
+:root[data-warna=emas] .dot-btn.aktif{background:var(--brand)}
+:root[data-warna=emas] .dot-btn:focus-visible{outline-color:var(--brand)}
 :root[data-warna] .skrin-isi{background:radial-gradient(120% 90% at 20% 10%,var(--navy-card-a) 0%,var(--navy-card-b) 60%,var(--night) 100%)}
 :root[data-warna] .art1{background:linear-gradient(140deg,var(--navy-card-a) 0%,var(--accent) 55%,var(--navy-card-b) 100%)}
 .p-admin .pilih-warna{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
@@ -498,3 +521,23 @@ a.course:hover .thumb>img.gambar{transform:scale(1.04)}
 .kad-guru-isi{min-width:0;flex:1}
 .nota-drive{margin:10px 0 0;padding:10px 12px;border-radius:var(--r-sm);background:var(--surface-2);color:var(--ink-2);font-size:13px;line-height:1.5}
 @media (prefers-reduced-motion:reduce){a.course .thumb>img.gambar{transition:none !important}}
+
+/* ---- Hitam emas: halaman awam ---- */
+.hero-kicker{color:#8FB3A2}
+:root[data-warna=emas] .hero-kicker{color:#FFC800}
+:root[data-warna=emas] .site-header,:root[data-warna=emas] .site-header.scrolled{background:var(--brand);border-bottom:0;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+:root[data-warna=emas] .site-header .brand-name{color:#111;font-weight:800}
+:root[data-warna=emas] .site-header .brand-sub{color:#4A3B05}
+:root[data-warna=emas] .site-header .menu>a,:root[data-warna=emas] .site-header .menu .has-sub>button{color:#2A2310;font-weight:700}
+:root[data-warna=emas] .site-header .menu>a:hover,:root[data-warna=emas] .site-header .menu .has-sub>button:hover{color:#000;background:rgba(0,0,0,.08)}
+:root[data-warna=emas] .site-header .menu>a.active{color:#000}
+:root[data-warna=emas] .site-header .menu a::after{background:#111}
+:root[data-warna=emas] .site-header .btn{color:#111;font-weight:700}
+:root[data-warna=emas] .site-header .btn.primary{background:#111;color:#FFC800}
+:root[data-warna=emas] .site-header .btn.primary:hover{background:#000;box-shadow:none}
+:root[data-warna=emas] .menu-toggle{background:rgba(0,0,0,.08);border-color:transparent;color:#111}
+:root[data-warna=emas] .hero-stats>div{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+:root[data-warna=emas] .bar-pelawat{background:rgba(13,11,5,.96)}
+:root[data-warna=emas] .bar-pelawat .btn.primary{background:var(--brand);color:#111;font-weight:700}
+:root[data-warna=emas] .bar-item.aktif{color:var(--accent)}
+:root[data-warna=emas] .bar-item.aktif::before{background:var(--accent)}

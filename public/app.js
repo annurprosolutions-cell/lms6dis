@@ -227,7 +227,8 @@ function ralatHalaman(e) {
 
 // ---------- garis cahaya (salinan logik prototaip) ----------
 function binaCahaya() {
-  const palet = ['255,255,255', '122,214,175', '212,169,74', '63,160,122', '196,224,210'];
+  const emas = document.documentElement.getAttribute('data-warna') === 'emas';
+  const palet = emas ? ['255,255,255', '255,200,0', '212,175,55', '255,224,130', '240,230,200'] : ['255,255,255', '122,214,175', '212,169,74', '63,160,122', '196,224,210'];
   akar.querySelectorAll('[data-streaks]').forEach((el) => {
     const n = el.dataset.streaks === 'auth' ? 90 : 74;
     const frag = document.createDocumentFragment();
@@ -388,7 +389,7 @@ async function lamanAwam() {
     <div class="wrap hero-inner">
       <div class="muncul">
         <div class="rule"></div>
-        <p class="kicker" style="color:#8FB3A2">Kuliah dalam talian · Bahasa Melayu</p>
+        <p class="kicker hero-kicker">Kuliah dalam talian · Bahasa Melayu</p>
         <h1 style="margin-top:14px">${h(konfig.laman.hero_tajuk)}</h1>
         <p class="hero-lede">${h(konfig.laman.hero_teks)}</p>
         <div class="hero-actions">
@@ -1074,9 +1075,9 @@ async function laluan() {
 }
 
 // Warna tema daripada Tetapan laman; disimpan supaya muatan seterusnya terus berwarna betul.
-const BRAND_WARNA = { hijau: '#0B6B4F', biru: '#1D4ED8', ungu: '#6D28D9', marun: '#8B1E3F', arang: '#1F2937' };
+const BRAND_WARNA = { emas: '#FFC800', hijau: '#0B6B4F', biru: '#1D4ED8', ungu: '#6D28D9', marun: '#8B1E3F', arang: '#1F2937' };
 function pasangWarna(w) {
-  const warna = BRAND_WARNA[w] ? w : 'hijau';
+  const warna = BRAND_WARNA[w] ? w : 'emas';
   if (warna === 'hijau') document.documentElement.removeAttribute('data-warna'); else document.documentElement.setAttribute('data-warna', warna);
   document.querySelector('meta[name=theme-color]')?.setAttribute('content', BRAND_WARNA[warna]);
   try { localStorage.setItem('kh-warna', warna); } catch { /* storan disekat */ }

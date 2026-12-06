@@ -1,7 +1,7 @@
 // Service worker (PWA). Naikkan VERSI pada setiap keluaran supaya peranti memuat fail baharu.
 // Strategi: navigasi = rangkaian dahulu, cache jika luar talian; fail statik = cache dahulu sambil dikemas kini.
 // API, log masuk, webhook, admin dan semua asal lain (YouTube, Google) TIDAK pernah dicache. Pengecualian: fail fon Google (tidak peribadi) dicache supaya laman cepat dan kekal cantik luar talian.
-const VERSI = 'kh-v24';
+const VERSI = 'kh-v25';
 const ASAS = ['./', '/app.js', '/efek.js', '/tema.css', '/gaya.css', '/manifest.webmanifest', '/ikon/ikon-192.png', '/ikon/ikon-512.png'];
 const TIDAK_DICACHE = /^\/(api|auth|admin)\//;
 

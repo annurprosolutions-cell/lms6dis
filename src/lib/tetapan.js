@@ -2,6 +2,7 @@
 
 // Pilihan warna tema. Nilai CSS penuh dalam public/gaya.css (:root[data-warna=...]); `brand` untuk theme-color dan sijil.
 export const WARNA = {
+  emas: { nama: 'Hitam emas', brand: '#FFC800' },
   hijau: { nama: 'Hijau zamrud (asal)', brand: '#0B6B4F' },
   biru: { nama: 'Biru laut', brand: '#1D4ED8' },
   ungu: { nama: 'Ungu', brand: '#6D28D9' },
@@ -28,7 +29,7 @@ export const MEDAN = {
   // Kod golongan: tebus kod kelas dan kotak Guna kod. Data dan kod sedia ada tidak dipadam.
   sijil_aktif: { maks: 5, lalai: 'tidak' },
   kod_aktif: { maks: 5, lalai: 'tidak' },
-  warna: { maks: 10, lalai: 'hijau' }, // warna tema lalai (hijau, biru, ungu, marun, arang)
+  warna: { maks: 10, lalai: 'emas' }, // warna tema lalai (emas, hijau, biru, ungu, marun, arang)
 };
 export const LALAI = Object.fromEntries(Object.entries(MEDAN).map(([k, v]) => [k, v.lalai]));
 
