@@ -541,3 +541,47 @@ a.course:hover .thumb>img.gambar{transform:scale(1.04)}
 :root[data-warna=emas] .bar-pelawat .btn.primary{background:var(--brand);color:#111;font-weight:700}
 :root[data-warna=emas] .bar-item.aktif{color:var(--accent)}
 :root[data-warna=emas] .bar-item.aktif::before{background:var(--accent)}
+
+/* ============================================================
+   Tema Indigo cerah (lalai): hero cerah, kad putih, banner indigo. Terinspirasi rujukan; bukan salinan.
+   ============================================================ */
+:root[data-warna=indigo]{--brand:#5B4FD6;--accent:#5548D0;--accent-strong:#4237B0;--accent-soft:#EEEBFD;--app-bg:#F6F5FF;--surface-2:#FAF9FF;--line:#E8E6F7;--line-strong:#D4D0EE;--navy-card-a:#4B3FC4;--navy-card-b:#241C6E;--night:#1B1659;--night-2:#2A2178;--ink:#14123A;--ink-2:#55547A;--ink-3:#7370A0;--gold:#E8A84A;--gold-soft:#FDF3E1;--gold-line:#F0D6A2;--shadow-card:0 1px 2px rgba(40,30,120,.05),0 10px 30px rgba(60,50,160,.08)}
+:root[data-warna=indigo] .site-header,:root[data-warna=indigo] .site-header.scrolled{background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+:root[data-warna=indigo] .menu>a.active{color:var(--accent)}
+:root[data-warna=indigo] .menu a::after{background:var(--accent)}
+:root[data-warna=indigo] .hero{background:linear-gradient(180deg,#F1EFFF 0%,#FFFFFF 100%);color:var(--ink)}
+:root[data-warna=indigo] .hero::after{background:radial-gradient(60% 70% at 82% 38%,rgba(124,108,240,.20),rgba(124,108,240,0) 70%)}
+:root[data-warna=indigo] .hero .streaks{display:none}
+:root[data-warna=indigo] .hero .rule{display:none}
+:root[data-warna=indigo] .hero h1{color:var(--ink);font-weight:700}
+:root[data-warna=indigo] .hero h1 .aksen{color:var(--accent)}
+:root[data-warna=indigo] .hero-kicker{display:inline-block;background:var(--accent-soft);color:var(--accent);padding:7px 14px;border-radius:999px;letter-spacing:.06em;font-size:11.5px}
+:root[data-warna=indigo] .hero-lede{color:var(--ink-2)}
+:root[data-warna=indigo] .hero .btn.outline{background:#fff;border-color:var(--line-strong);color:var(--ink)}
+:root[data-warna=indigo] .hero .btn.outline:hover{background:var(--accent-soft);border-color:var(--accent)}
+:root[data-warna=indigo] .btn.primary:hover{box-shadow:0 12px 24px -12px rgba(85,72,208,.7)}
+:root[data-warna=indigo] .hero-stats{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-card);padding:20px 8px;margin-top:40px;gap:0;display:flex;flex-wrap:nowrap}
+:root[data-warna=indigo] .hero-stats>div{flex:1;min-width:0;text-align:center;padding:2px 10px;border-right:1px solid var(--line)}
+:root[data-warna=indigo] .hero-stats>div:last-child{border-right:0}
+:root[data-warna=indigo] .hero-stats b{color:var(--ink);font-size:26px;font-family:var(--font-display);font-weight:700}
+:root[data-warna=indigo] .hero-stats span{color:var(--ink-2);font-size:12.5px}
+:root[data-warna=indigo] .preview-card{background:#fff;border:1px solid var(--line);box-shadow:0 24px 60px -24px rgba(60,50,160,.35);backdrop-filter:none}
+:root[data-warna=indigo] .preview-head .dot,:root[data-warna=indigo] .dot-btn{background:rgba(20,18,58,.18)}
+:root[data-warna=indigo] .dot-btn:hover{background:rgba(20,18,58,.4)}
+:root[data-warna=indigo] .dot-btn.aktif{background:var(--accent)}
+:root[data-warna=indigo] .preview-head span,:root[data-warna=indigo] .preview-judul{color:var(--ink-3)}
+:root[data-warna=indigo] .preview-judul:hover{color:var(--accent)}
+:root[data-warna=indigo] .preview-nav button{border-color:var(--line-strong);background:#fff;color:var(--ink)}
+:root[data-warna=indigo] .preview-nav button:hover:not(:disabled){background:var(--accent-soft)}
+:root[data-warna=indigo] .preview-desc{color:var(--ink-2)}
+:root[data-warna=indigo] .preview-foot{border-top-color:var(--line)}
+:root[data-warna=indigo] .preview-foot small{color:var(--ink-3)}
+:root[data-warna=indigo] .cta-band{background:linear-gradient(120deg,#5B4FD6 0%,#3D31B0 100%)}
+:root[data-warna=indigo] .cta-band p{color:#E0DDFB}
+:root[data-warna=indigo] .cta-band .btn.primary{background:#fff;color:var(--accent-strong)}
+:root[data-warna=indigo] .bar-pelawat{background:rgba(27,22,89,.96)}
+:root[data-warna=indigo] .bar-pelawat .btn.primary{background:#fff;color:var(--accent-strong)}
+@media (max-width:620px){
+  :root[data-warna=indigo] .hero-stats{flex-wrap:wrap;row-gap:14px;padding:16px 4px}
+  :root[data-warna=indigo] .hero-stats>div{flex:1 1 40%;border-right:0}
+}

@@ -227,8 +227,8 @@ function ralatHalaman(e) {
 
 // ---------- garis cahaya (salinan logik prototaip) ----------
 function binaCahaya() {
-  const emas = document.documentElement.getAttribute('data-warna') === 'emas';
-  const palet = emas ? ['255,255,255', '255,200,0', '212,175,55', '255,224,130', '240,230,200'] : ['255,255,255', '122,214,175', '212,169,74', '63,160,122', '196,224,210'];
+  const tema = document.documentElement.getAttribute('data-warna');
+  const palet = tema === 'indigo' ? ['255,255,255', '167,155,255', '124,108,240', '210,205,255', '99,86,220'] : tema === 'emas' ? ['255,255,255', '255,200,0', '212,175,55', '255,224,130', '240,230,200'] : ['255,255,255', '122,214,175', '212,169,74', '63,160,122', '196,224,210'];
   akar.querySelectorAll('[data-streaks]').forEach((el) => {
     const n = el.dataset.streaks === 'auth' ? 90 : 74;
     const frag = document.createDocumentFragment();
@@ -279,6 +279,13 @@ const videoEmbed = (s) => (s.video_sumber === 'drive'
 const videoEmbedYt = (s) => `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(s.video_id)}?rel=0&modestbranding=1&playsinline=1" title="${h(s.tajuk)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
 
 // Kad pratonton hero: satu atau lebih kuliah pratonton (boleh ditonton tanpa log masuk). Lebih daripada satu: titik boleh diklik, anak panah, dan leret (swipe).
+// Dua perkataan terakhir tajuk hero diberi warna aksen (hanya kelihatan pada tema yang menggayakan .aksen).
+function tajukAksen(t) {
+  const p = String(t || '').trim().split(/\s+/);
+  if (p.length < 3) return h(p.join(' '));
+  return `${h(p.slice(0, -2).join(' '))} <span class="aksen">${h(p.slice(-2).join(' '))}</span>`;
+}
+
 function kadKarusel(slaid) {
   const banyak = slaid.length > 1;
   const s0 = slaid[0];
@@ -390,7 +397,7 @@ async function lamanAwam() {
       <div class="muncul">
         <div class="rule"></div>
         <p class="kicker hero-kicker">Kuliah dalam talian · Bahasa Melayu</p>
-        <h1 style="margin-top:14px">${h(konfig.laman.hero_tajuk)}</h1>
+        <h1 style="margin-top:14px">${tajukAksen(konfig.laman.hero_tajuk)}</h1>
         <p class="hero-lede">${h(konfig.laman.hero_teks)}</p>
         <div class="hero-actions">
           <a class="btn primary lg" href="#/masuk">Daftar percuma ${ANAK_PANAH}</a>
@@ -1075,9 +1082,9 @@ async function laluan() {
 }
 
 // Warna tema daripada Tetapan laman; disimpan supaya muatan seterusnya terus berwarna betul.
-const BRAND_WARNA = { emas: '#FFC800', hijau: '#0B6B4F', biru: '#1D4ED8', ungu: '#6D28D9', marun: '#8B1E3F', arang: '#1F2937' };
+const BRAND_WARNA = { indigo: '#5B4FD6', emas: '#FFC800', hijau: '#0B6B4F', biru: '#1D4ED8', ungu: '#6D28D9', marun: '#8B1E3F', arang: '#1F2937' };
 function pasangWarna(w) {
-  const warna = BRAND_WARNA[w] ? w : 'emas';
+  const warna = BRAND_WARNA[w] ? w : 'indigo';
   if (warna === 'hijau') document.documentElement.removeAttribute('data-warna'); else document.documentElement.setAttribute('data-warna', warna);
   document.querySelector('meta[name=theme-color]')?.setAttribute('content', BRAND_WARNA[warna]);
   try { localStorage.setItem('kh-warna', warna); } catch { /* storan disekat */ }
