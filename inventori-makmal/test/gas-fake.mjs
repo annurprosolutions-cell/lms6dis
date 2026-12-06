@@ -112,7 +112,16 @@ class FakeRange {
   setNumberFormat(f) { this.sheet.formats.push({ row: this.row, col: this.col, rows: this.rows, f }); return this; }
   setFontWeight() { return this; }
   setBackground() { return this; }
-  setDataValidation(rule) { this.sheet.validations.push({ col: this.col, rule }); return this; }
+  setDataValidation(rule) {
+    this.sheet.validations.push({ col: this.col, rule });
+    // Google Sheets: sel kosong yang diberi kotak semak bernilai FALSE (dan dikira sebagai kandungan oleh getLastRow)
+    if (rule && rule.checkbox) {
+      for (let r = 0; r < this.rows; r++) for (let c = 0; c < this.cols; c++) {
+        if (this.sheet.cell(this.row + r, this.col + c) === '') this.sheet.setCell(this.row + r, this.col + c, false);
+      }
+    }
+    return this;
+  }
   createTextFinder(text) {
     const range = this;
     let entire = false;
@@ -175,7 +184,7 @@ class FakeSheet {
   /** Untuk ujian: baris data sebagai objek ikut header baris 1. */
   rows() {
     const h = this.data[0] || [];
-    return this.data.slice(1).filter((r) => r.some((v) => v !== '')).map((r) => Object.fromEntries(h.map((k, i) => [k, r[i] === undefined ? '' : r[i]])));
+    return this.data.slice(1).filter((r) => r[0] !== undefined && r[0] !== '').map((r) => Object.fromEntries(h.map((k, i) => [k, r[i] === undefined ? '' : r[i]])));
   }
 }
 

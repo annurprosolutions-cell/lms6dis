@@ -280,17 +280,14 @@ function readTable_(name) {
   if (MEMO_[key]) return MEMO_[key];
   const headers = HEADERS[name];
   const sh = sheet_(name);
-  const last = sh.getLastRow();
+  const last = lastDataRow_(sh);
   const out = [];
   if (last >= 2) {
     const values = sh.getRange(2, 1, last - 1, headers.length).getValues();
     for (let i = 0; i < values.length; i++) {
       const row = values[i];
-      let blank = true;
-      for (let j = 0; j < row.length; j++) {
-        if (row[j] !== '' && row[j] !== null) { blank = false; break; }
-      }
-      if (blank) continue;
+      // Lajur pertama (ID/kunci) wajib ada. Kotak semak kosong bernilai FALSE, jadi tidak boleh guna semua lajur.
+      if (row[0] === '' || row[0] === null) continue;
       const o = { _row: i + 2 };
       for (let j = 0; j < headers.length; j++) o[headers[j]] = fromCell_(headers[j], row[j]);
       out.push(o);
@@ -300,6 +297,20 @@ function readTable_(name) {
   return out;
 }
 
+/**
+ * Baris data terakhir berdasarkan lajur pertama (ID/kunci). getLastRow() tidak boleh dipercayai
+ * kerana kotak semak/dropdown pada baris kosong dikira sebagai kandungan oleh Google Sheets.
+ */
+function lastDataRow_(sh) {
+  const last = sh.getLastRow();
+  if (last < 2) return Math.max(last, 1);
+  const col = sh.getRange(1, 1, last, 1).getValues();
+  for (let i = col.length - 1; i >= 1; i--) {
+    if (col[i][0] !== '' && col[i][0] !== null) return i + 1;
+  }
+  return 1;
+}
+
 function appendRows_(name, objs) {
   if (!objs || !objs.length) return;
   const headers = HEADERS[name];
@@ -307,7 +318,7 @@ function appendRows_(name, objs) {
   const rows = objs.map(function (o) {
     return headers.map(function (h) { return toCell_(h, o[h]); });
   });
-  const start = sh.getLastRow() + 1;
+  const start = lastDataRow_(sh) + 1;
   const need = start + rows.length - 1 - sh.getMaxRows();
   if (need > 0) sh.insertRowsAfter(sh.getMaxRows(), need + 100);
   sh.getRange(start, 1, rows.length, headers.length).setValues(rows);

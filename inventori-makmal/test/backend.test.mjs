@@ -661,3 +661,16 @@ test('getItem: butiran, unit, pinjaman terbuka dan sejarah barang', () => {
   assert.equal(h.transaksi[0].jenis, 'PINJAM');
   assert.equal(g.call('getItem', { kod: 'BRG-999' }, admin).code, 'NOT_FOUND');
 });
+
+test('Kotak semak pada baris kosong tidak dikira sebagai pengguna atau data (regresi 999 akaun)', () => {
+  const { g, admin } = ready();
+  const sh = g.sheet('Users');
+  assert.equal(sh.getLastRow(), sh.getMaxRows(), 'kotak semak FALSE memenuhi lajur seperti dalam Google Sheets');
+  const list = g.call('listUsers', {}, admin);
+  assert.equal(list.data.users.length, 1);
+  const r = g.call('saveUser', { baru: true, user_id: 'siti', nama: 'Siti', role: 'STAF' }, admin);
+  assert.ok(r.ok, r.error);
+  assert.equal(g.call('listUsers', {}, admin).data.users.length, 2);
+  assert.equal(sh.cell(3, 1), 'siti', 'pengguna baharu di baris 3, bukan di hujung Sheet');
+  noServerErrors(g);
+});
