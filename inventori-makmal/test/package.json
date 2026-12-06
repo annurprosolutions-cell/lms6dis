@@ -1,0 +1,14 @@
+{
+  "name": "inventori-makmal-tests",
+  "private": true,
+  "description": "Ujian backend (fake Apps Script) dan e2e pelayar untuk Sistem Inventori Makmal. Tidak di-deploy.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test backend.test.mjs",
+    "test:e2e": "node --test e2e.test.mjs",
+    "test:all": "node --test backend.test.mjs e2e.test.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.50.0"
+  }
+}
