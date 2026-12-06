@@ -1,0 +1,215 @@
+<!doctype html><html lang="ms"><head><meta charset="utf-8"><title>Video cara guna RuzPrompt</title>
+<style>
+:root{--ac:#5548D0;--acs:#4237B0;--soft:#EEEBFD;--ink:#14123A;--ink2:#55547A;--ink3:#7370A0;--line:#E8E6F7;--ok:#12784A}
+*{box-sizing:border-box;margin:0}
+html,body{width:1920px;height:1080px;overflow:hidden;font-family:'Inter',system-ui,sans-serif;color:var(--ink)}
+#bg{position:absolute;inset:0;background:linear-gradient(180deg,#F1EFFF,#FFFFFF 70%)}
+#bg::before{content:"";position:absolute;right:-200px;top:-200px;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(124,108,240,.22),transparent 65%)}
+.abs{position:absolute}
+.br{position:absolute;left:300px;top:150px;width:1320px;height:640px;background:#fff;border-radius:22px;box-shadow:0 40px 90px -30px rgba(60,50,160,.38),0 0 0 1px var(--line);overflow:hidden}
+.bar{height:56px;background:#F7F6FD;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:0 20px}
+.bar i{width:13px;height:13px;border-radius:50%;background:#D9D5F0}
+.url{margin-left:20px;flex:0 0 560px;height:34px;border-radius:17px;background:#fff;border:1px solid var(--line);font-size:17px;color:var(--ink2);display:flex;align-items:center;padding:0 18px}
+.vp{position:absolute;left:0;top:56px;right:0;bottom:0}
+.sc{position:absolute;inset:0;opacity:0}
+.hd{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 40px;gap:14px}
+.mk{width:38px;height:38px;border-radius:11px;background:var(--ac);display:grid;place-items:center}
+.mk svg{width:22px;height:22px}
+.hd b{font-size:20px;font-weight:800}
+.hd .sp{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 24px;border-radius:13px;font-weight:700;font-size:18px;background:var(--ac);color:#fff}
+.btn.o{background:#fff;color:var(--ink);border:1px solid #D4D0EE}
+h1.t{font-size:62px;font-weight:800;letter-spacing:-.03em;line-height:1.08}
+h1.t span{color:var(--ac)}
+.chip{display:inline-block;padding:9px 18px;border-radius:99px;background:var(--soft);color:var(--ac);font-weight:700;font-size:16px}
+.card{position:absolute;background:#fff;border-radius:20px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(60,50,160,.10);overflow:hidden}
+.th{height:130px}
+.cap{position:absolute;left:300px;right:300px;bottom:70px;height:130px;display:flex;align-items:center;gap:26px;background:#fff;border-radius:26px;padding:0 38px;box-shadow:0 20px 50px -20px rgba(60,50,160,.35),0 0 0 1px var(--line)}
+.cap .n{flex:none;width:68px;height:68px;border-radius:50%;background:var(--ac);color:#fff;font-weight:800;font-size:34px;display:grid;place-items:center}
+.cap p{font-size:34px;font-weight:600;line-height:1.3;letter-spacing:-.01em}
+.cap p b{color:var(--ac)}
+#cur{position:absolute;width:34px;height:34px;z-index:50;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
+.rip{position:absolute;width:20px;height:20px;border-radius:50%;border:4px solid var(--ac);z-index:49;opacity:0}
+#steps{position:absolute;top:56px;left:300px;right:300px;display:flex;gap:10px;align-items:center}
+#steps i{flex:1;height:8px;border-radius:5px;background:#DAD6F3;overflow:hidden}
+#steps i u{display:block;height:100%;width:0;background:var(--ac);border-radius:5px}
+#lab{position:absolute;right:300px;bottom:26px;font-size:18px;color:var(--ink3)}
+.pl{position:absolute;background:linear-gradient(140deg,#4B3FC4,#241C6E);border-radius:16px;overflow:hidden}
+.pb{position:absolute;left:0;right:0;bottom:0;height:46px;background:rgba(0,0,0,.45);display:flex;align-items:center;padding:0 16px;gap:12px;color:#fff;font-size:14px}
+.pb s{flex:1;height:6px;border-radius:4px;background:rgba(255,255,255,.3);overflow:hidden;text-decoration:none}
+.pb s u{display:block;height:100%;width:0;background:#FFC800}
+.li{position:absolute;left:0;right:0;height:64px;border-radius:14px;border:1px solid var(--line);display:flex;align-items:center;padding:0 18px;gap:14px;font-size:19px;font-weight:600;background:#fff}
+.li em{font-style:normal;margin-left:auto;font-size:14px;font-weight:700;color:var(--ok);background:#E6F4EC;padding:5px 12px;border-radius:99px;opacity:0}
+.li .ck{width:26px;height:26px;border-radius:50%;border:2px solid #CFCAEC;display:grid;place-items:center;font-size:15px;color:#fff}
+.bub{position:absolute;padding:18px 24px;border-radius:20px;font-size:21px;font-weight:500;line-height:1.4;max-width:560px}
+.q{background:var(--soft);color:var(--ink);border-bottom-left-radius:6px}
+.a{background:var(--ac);color:#fff;border-bottom-right-radius:6px}
+.who{position:absolute;font-size:14px;font-weight:700;color:var(--ink3)}
+.tab{position:absolute;top:30px;height:46px;padding:0 24px;border-radius:99px;display:flex;align-items:center;font-weight:700;font-size:18px}
+.ph{position:absolute;width:330px;height:640px;border-radius:50px;background:#14123A;padding:14px;box-shadow:0 40px 80px -25px rgba(20,18,58,.6)}
+.ph .sc2{width:100%;height:100%;border-radius:38px;background:linear-gradient(180deg,#BFB8F5,#6E62E0);position:relative;overflow:hidden}
+.ap{position:absolute;width:62px;height:62px;border-radius:16px}
+.ap.me{background:var(--ac);display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.ap small{position:absolute;left:-10px;right:-10px;top:68px;text-align:center;font-size:12px;color:#fff;font-weight:600}
+.row{position:absolute;display:flex;gap:20px;align-items:center;font-size:30px;font-weight:600}
+.row .n{width:60px;height:60px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-weight:800;font-size:28px;flex:none}
+#intro,#outro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0}
+</style></head><body>
+<div id="bg"></div>
+<div id="steps"></div>
+<div id="intro">
+  <div class="mk" style="width:110px;height:110px;border-radius:30px"><svg viewBox="0 0 24 24" fill="none" style="width:64px;height:64px"><rect x="5.2" y="5.2" width="13.6" height="13.6" rx="1.6" stroke="#fff" stroke-width="1.6"/><rect x="5.2" y="5.2" width="13.6" height="13.6" rx="1.6" stroke="#fff" stroke-width="1.6" transform="rotate(45 12 12)"/></svg></div>
+  <h1 class="t" style="font-size:100px;margin-top:40px">Cara guna <span>RuzPrompt</span></h1>
+  <p style="font-size:42px;color:var(--ink2);margin-top:26px;font-weight:500">5 langkah mudah. Percuma. Guna akaun Google.</p>
+</div>
+<div id="stage">
+ <div class="br" id="br">
+  <div class="bar"><i></i><i></i><i></i><div class="url">lms6dis.annurpro.com</div></div>
+  <div class="vp" id="vp">
+   <!-- S1 -->
+   <div class="sc" id="s1">
+    <div class="hd"><div class="mk"><svg viewBox="0 0 24 24" fill="none"><rect x="5.2" y="5.2" width="13.6" height="13.6" rx="1.6" stroke="#fff" stroke-width="1.6"/><rect x="5.2" y="5.2" width="13.6" height="13.6" rx="1.6" stroke="#fff" stroke-width="1.6" transform="rotate(45 12 12)"/></svg></div><b>RuzPrompt</b><div class="sp"></div>
+     <span id="h-out" style="display:flex;gap:12px"><span class="btn o">Log masuk</span><span class="btn" id="b-daftar">Daftar percuma</span></span>
+     <span id="h-in" class="chip" style="opacity:0;position:absolute;right:40px;background:#E6F4EC;color:var(--ok)">✓ Berjaya log masuk</span></div>
+    <div class="abs" style="left:60px;top:90px"><span class="chip">KULIAH DALAM TALIAN</span><h1 class="t" style="margin-top:22px">Belajar tanpa terikat<br>masa <span>dan tempat.</span></h1>
+     <p style="font-size:24px;color:var(--ink2);margin-top:22px;line-height:1.5">Daftar percuma dengan akaun Google<br>dan terus mula belajar.</p></div>
+    <div id="modal" class="abs" style="inset:0;background:rgba(20,18,58,.45);opacity:0"><div class="abs" style="left:420px;top:90px;width:480px;height:300px;background:#fff;border-radius:26px;padding:40px;box-shadow:0 30px 80px rgba(0,0,0,.35)">
+      <h2 style="font-size:34px;font-weight:800">Log masuk</h2><p style="color:var(--ink2);font-size:19px;margin-top:10px;line-height:1.4">Tiada kata laluan untuk diingat.</p>
+      <div id="b-google" class="btn" style="width:100%;height:60px;margin-top:40px;font-size:21px;background:#fff;color:var(--ink);border:2px solid #D4D0EE">Teruskan dengan Google</div></div></div>
+   </div>
+   <!-- S2 -->
+   <div class="sc" id="s2">
+    <div class="abs" style="left:60px;top:36px"><span class="chip">SIRI KULIAH</span><h2 style="font-size:46px;font-weight:800;margin-top:14px;letter-spacing:-.02em">Pilih siri, mula belajar</h2></div>
+    <div class="abs" style="left:60px;top:170px;display:flex;gap:12px" id="chips"><span class="chip" data-i="0" style="background:var(--ac);color:#fff">Semua</span><span class="chip" data-i="1">Asas AI</span><span class="chip" data-i="2">Perniagaan</span></div>
+    <div class="card" id="c1" style="left:60px;top:250px;width:380px;height:300px"><div class="th" style="background:linear-gradient(140deg,#4B3FC4,#241C6E)"></div><div style="padding:20px"><div style="font-size:14px;font-weight:700;color:var(--ac)">ASAS AI</div><div style="font-size:24px;font-weight:700;margin-top:6px">Asas AI untuk Pemula</div><div style="font-size:16px;color:var(--ink2);margin-top:8px">12 kuliah</div><div style="height:7px;border-radius:5px;background:var(--line);margin-top:16px"><div style="width:0;height:100%;background:var(--ok);border-radius:5px"></div></div></div></div>
+    <div class="card" id="c2" style="left:470px;top:250px;width:380px;height:300px"><div class="th" style="background:linear-gradient(140deg,#7C6CF0,#3F33B5)"></div><div style="padding:20px"><div style="font-size:14px;font-weight:700;color:var(--ac)">ASAS AI</div><div style="font-size:24px;font-weight:700;margin-top:6px">Prompt yang Berkesan</div><div style="font-size:16px;color:var(--ink2);margin-top:8px">8 kuliah</div></div></div>
+    <div class="card" id="c3" style="left:880px;top:250px;width:380px;height:300px"><div class="th" style="background:linear-gradient(140deg,#E8A84A,#B4741A)"></div><div style="padding:20px"><div style="font-size:14px;font-weight:700;color:var(--ac)">PERNIAGAAN</div><div style="font-size:24px;font-weight:700;margin-top:6px">AI untuk Perniagaan Kecil</div><div style="font-size:16px;color:var(--ink2);margin-top:8px">10 kuliah</div></div></div>
+   </div>
+   <!-- S3 -->
+   <div class="sc" id="s3">
+    <div class="pl" style="left:50px;top:40px;width:780px;height:439px"><div class="abs" id="play" style="left:50%;top:50%;width:90px;height:90px;margin:-45px;border-radius:50%;background:rgba(255,255,255,.95)"><div style="position:absolute;left:36px;top:26px;border-left:30px solid #14123A;border-top:19px solid transparent;border-bottom:19px solid transparent"></div></div>
+     <div class="abs" style="left:24px;top:20px;color:#fff;font-size:20px;font-weight:700;opacity:.9">Kuliah 1 · Apa itu AI?</div>
+     <div class="pb"><span id="tm">0:00</span><s><u id="pg"></u></s><span>5:00</span></div></div>
+    <div class="abs" style="left:870px;top:40px;width:390px"><div style="font-size:15px;font-weight:700;color:var(--ink3);letter-spacing:.1em;margin-bottom:14px">KULIAH DALAM SIRI</div>
+     <div style="position:relative;height:340px">
+      <div class="li" style="top:0"><span class="ck" id="k1"></span>1. Apa itu AI?<em id="e1">Khatam</em></div>
+      <div class="li" style="top:80px"><span class="ck"></span>2. Guna ChatGPT</div>
+      <div class="li" style="top:160px"><span class="ck"></span>3. Tulis prompt</div>
+      <div class="li" style="top:240px"><span class="ck"></span>4. Latihan</div></div>
+     <div style="font-size:16px;color:var(--ink2);margin-top:8px;font-weight:600">Kemajuan: <b id="kp" style="color:var(--ok)">0 / 4</b> kuliah</div>
+     <div style="height:9px;border-radius:5px;background:var(--line);margin-top:10px;overflow:hidden"><div id="kb" style="width:0;height:100%;background:var(--ok)"></div></div></div>
+   </div>
+   <!-- S4 -->
+   <div class="sc" id="s4">
+    <div class="tab" id="t1" style="left:50px;background:var(--ac);color:#fff">Nota PDF</div><div class="tab" id="t2" style="left:200px;background:var(--soft);color:var(--ac)">Soal jawab</div>
+    <div id="nota" class="abs" style="inset:0">
+     <div class="card" style="left:50px;top:120px;width:760px;height:120px"><div class="abs" style="left:26px;top:30px;width:56px;height:62px;border-radius:10px;background:#FCE9EC;color:#C21327;font-weight:800;display:grid;place-items:center;font-size:18px">PDF</div><div class="abs" style="left:104px;top:28px;font-size:26px;font-weight:700">Nota Kuliah 1.pdf</div><div class="abs" style="left:104px;top:68px;font-size:17px;color:var(--ink2)">Dibuka dari Google Drive</div><span class="btn abs" id="b-buka" style="right:24px;top:36px">Buka</span></div>
+     <div class="card" style="left:50px;top:260px;width:760px;height:120px"><div class="abs" style="left:26px;top:30px;width:56px;height:62px;border-radius:10px;background:#FCE9EC;color:#C21327;font-weight:800;display:grid;place-items:center;font-size:18px">PDF</div><div class="abs" style="left:104px;top:28px;font-size:26px;font-weight:700">Latihan Kuliah 1.pdf</div><div class="abs" style="left:104px;top:68px;font-size:17px;color:var(--ink2)">Dibuka dari Google Drive</div><span class="btn o abs" style="right:24px;top:36px">Buka</span></div>
+    </div>
+    <div id="sj" class="abs" style="inset:0;opacity:0">
+     <div class="who" style="left:50px;top:112px">PELAJAR</div><div class="bub q" style="left:50px;top:140px">Boleh jelaskan lagi bahagian prompt?</div>
+     <div class="who" id="wg" style="right:60px;top:262px;opacity:0">GURU</div><div class="bub a" id="ba" style="right:50px;top:290px;opacity:0">Boleh! Saya jawab dalam kuliah seterusnya.</div>
+    </div>
+   </div>
+  </div>
+  <div id="cur"><svg viewBox="0 0 24 24"><path d="M3 2l7.5 19 2.6-7.9L21 10.5z" fill="#14123A" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+  <div class="rip" id="rip"></div>
+ </div>
+ <div id="s5" class="abs" style="inset:0;opacity:0">
+  <div class="ph" style="left:430px;top:150px"><div class="sc2"><div class="abs" style="left:0;right:0;top:34px;text-align:center;color:#fff;font-weight:700;font-size:20px">9:41</div>
+   <div class="ap" style="left:34px;top:110px;background:#fff7"></div><div class="ap" style="left:124px;top:110px;background:#fff7"></div><div class="ap" style="left:214px;top:110px;background:#fff7"></div>
+   <div class="ap" style="left:34px;top:210px;background:#fff7"></div><div class="ap" style="left:124px;top:210px;background:#fff7"></div>
+   <div class="ap me" id="ap" style="left:214px;top:210px"><svg viewBox="0 0 24 24" fill="none" style="width:38px;height:38px"><rect x="5.2" y="5.2" width="13.6" height="13.6" rx="1.6" stroke="#fff" stroke-width="1.6"/><rect x="5.2" y="5.2" width="13.6" height="13.6" rx="1.6" stroke="#fff" stroke-width="1.6" transform="rotate(45 12 12)"/></svg><small>RuzPrompt</small></div></div></div>
+  <div class="row" id="r1" style="left:880px;top:230px"><span class="n">1</span>Buka laman dalam pelayar telefon</div>
+  <div class="row" id="r2" style="left:880px;top:350px"><span class="n">2</span>Tekan menu pelayar (⋮ atau Kongsi)</div>
+  <div class="row" id="r3" style="left:880px;top:470px"><span class="n">3</span>Pilih “Tambah ke skrin utama”</div>
+ </div>
+</div>
+<div class="cap" id="cap"><div class="n" id="capn">1</div><p id="capt"></p></div>
+<div id="lab">Paparan contoh</div>
+<div id="outro"><h1 class="t" style="font-size:96px">Mula belajar <span>sekarang</span></h1>
+ <div class="btn" style="margin-top:50px;height:96px;padding:0 70px;font-size:46px;border-radius:26px">lms6dis.annurpro.com</div>
+ <p style="font-size:36px;color:var(--ink2);margin-top:34px;font-weight:500">Daftar percuma · Log masuk dengan Google</p></div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ez=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+const pr=(t,a,b)=>ez(cl((t-a)/(b-a)));
+const lin=(t,a,b)=>cl((t-a)/(b-a));
+// fade in a..b, out c..d
+const fio=(t,a,b,c,d)=>pr(t,a,b)*(1-pr(t,c,d));
+// scenes: start,end
+const SC=[[5,14],[14,24],[24,36],[36,46],[46,54]];
+const CAP=[
+ ['1','Buka laman, tekan <b>Daftar percuma</b> dan log masuk dengan <b>akaun Google</b>.'],
+ ['2','Pilih <b>siri kuliah</b>. Tapis ikut kategori untuk cari lebih cepat.'],
+ ['3','Tonton video. Bila habis, kuliah ditanda <b>khatam</b> sendiri dan kemajuan tersimpan.'],
+ ['4','Buka <b>nota PDF</b> dan hantar <b>soalan</b>. Guru akan jawab.'],
+ ['5','Pasang di telefon: <b>Tambah ke skrin utama</b>. Terus buka bila-bila masa.']];
+// steps bar
+$('steps').innerHTML=SC.map(()=>'<i><u></u></i>').join('');
+// kursor menyasar elemen sebenar
+const R=(el)=>{const b=$('br').getBoundingClientRect(),r=el.getBoundingClientRect();return[r.left-b.left+r.width/2-4,r.top-b.top+r.height/2-3]};
+const D=R($('b-daftar')),G=R($('b-google')),CH=R($('chips').children[1]),CD=R($('c1')),BK=R($('b-buka')),T2=R($('t2'));
+CD[1]-=40;
+const KP=[[5,D[0]-250,D[1]+300],[7.4,D[0]-250,D[1]+300],[8.3,D[0],D[1]],[8.6,D[0],D[1]],[10.5,G[0]+120,G[1]+90],[11.4,G[0],G[1]],[11.95,G[0],G[1]],
+ [14,G[0],G[1]],[16.4,CH[0],CH[1]],[17.0,CH[0],CH[1]],[17.4,CH[0],CH[1]],[20.5,CD[0]-40,CD[1]+60],[21.15,CD[0],CD[1]],[21.5,CD[0],CD[1]],[23.9,CD[0],CD[1]],
+ [24.5,900,330],[34,900,330],[36,900,330],
+ [37.4,BK[0]-300,BK[1]+110],[39.0,BK[0],BK[1]],[39.5,BK[0],BK[1]],[40.5,T2[0],T2[1]],[41.5,T2[0],T2[1]],[46,T2[0],T2[1]]];
+const CLK=[8.3,11.4,16.9,21.15,39.0,40.5];
+function cur(t){let k=KP;for(let i=0;i<k.length-1;i++){if(t>=k[i][0]&&t<=k[i+1][0]){const p=ez((t-k[i][0])/(k[i+1][0]-k[i][0]||1));return[k[i][1]+(k[i+1][1]-k[i][1])*p,k[i][2]+(k[i+1][2]-k[i][2])*p]}}return[k[k.length-1][1],k[k.length-1][2]]}
+function render(t){
+ // global
+ $('intro').style.opacity=fio(t,0,.8,4.2,5);
+ const brv=fio(t,4.6,5.4,45.2,46.2);
+ $('br').style.opacity=brv; $('br').style.transform=`translateY(${(1-brv)*30}px)`;
+ $('cap').style.opacity=cl(pr(t,4.8,5.4)*(1-pr(t,53.2,54)));
+ $('steps').style.opacity=cl(pr(t,4.8,5.4)*(1-pr(t,53.2,54)));
+ $('lab').style.opacity=cl(pr(t,4.8,5.4)*(1-pr(t,53.2,54)))*.8;
+ SC.forEach((s,i)=>{$('steps').children[i].firstChild.style.width=(lin(t,s[0],s[1])*100)+'%'});
+ let ci=0;SC.forEach((s,i)=>{if(t>=s[0])ci=i});
+ const si=SC[ci]; const cf=fio(t,si[0],si[0]+.5,si[1]-.4,si[1]);
+ $('capn').textContent=CAP[ci][0];$('capt').innerHTML=CAP[ci][1];
+ $('cap').firstChild.style.transform='';
+ $('capt').style.opacity=cf;$('capn').style.opacity=cf;
+ // scenes
+ const f=(id,a,b)=>{ $(id).style.opacity=fio(t,a,a+.5,b-.5,b) };
+ f('s1',5,14);f('s2',14,24);f('s3',24,36);f('s4',36,45.5);
+ // s1
+ $('modal').style.opacity=fio(t,8.5,9,12,12.5);
+ $('b-daftar').style.transform=`scale(${1-.06*Math.exp(-Math.pow((t-8.3)*8,2))})`;
+ $('b-google').style.background=t>11.3&&t<12.6?'#EEEBFD':'#fff';
+ $('h-out').style.opacity=1-pr(t,12.3,12.7); $('h-in').style.opacity=pr(t,12.4,12.9)*(1-pr(t,13.6,14));
+ // s2 chips + cards
+ const sel=t>17.0?1:0;
+ [...$('chips').children].forEach((c,i)=>{const on=(i===0&&!sel)||(i===1&&sel);c.style.background=on?'#5548D0':'#EEEBFD';c.style.color=on?'#fff':'#5548D0'});
+ $('c3').style.opacity=1-pr(t,17.2,17.8); $('c3').style.transform=`scale(${1-.05*pr(t,17.2,17.8)})`;
+ $('c1').style.transform=`scale(${1+.04*pr(t,20.8,21.3)})`; $('c1').style.boxShadow=t>21.1?'0 20px 50px rgba(85,72,208,.45)':'';
+ // s3 video
+ const pg=lin(t,25.5,33); $('pg').style.width=(pg*100)+'%';
+ const sec=Math.floor(pg*300);$('tm').textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');
+ $('play').style.opacity=1-pr(t,25,25.6);
+ const done=t>33.4;
+ $('k1').style.background=done?'#12784A':'';$('k1').style.borderColor=done?'#12784A':'#CFCAEC';$('k1').textContent=done?'✓':'';
+ $('e1').style.opacity=pr(t,33.4,33.9);$('e1').style.transform=`scale(${1+.25*Math.sin(pr(t,33.4,34.2)*Math.PI)})`;
+ $('kp').textContent=(done?1:0)+' / 4';$('kb').style.width=(done?pr(t,33.4,34.2)*25:0)+'%';
+ // s4
+ const sw=t>40.7; $('nota').style.opacity=sw?0:1;$('sj').style.opacity=pr(t,40.7,41.2);
+ $('t1').style.background=sw?'#EEEBFD':'#5548D0';$('t1').style.color=sw?'#5548D0':'#fff';
+ $('t2').style.background=sw?'#5548D0':'#EEEBFD';$('t2').style.color=sw?'#fff':'#5548D0';
+ $('b-buka').style.transform=`scale(${1-.07*Math.exp(-Math.pow((t-39.05)*9,2))})`;
+ const qa=pr(t,43.5,44.2);$('ba').style.opacity=qa;$('wg').style.opacity=qa;$('ba').style.transform=`translateY(${(1-qa)*14}px)`;
+ // s5 phone
+ const s5=fio(t,46,46.6,53.2,54);$('s5').style.opacity=s5;
+ [['r1',47],['r2',49],['r3',51]].forEach(([id,a])=>{const p=pr(t,a,a+.6);$(id).style.opacity=p;$(id).style.transform=`translateX(${(1-p)*40}px)`});
+ const ap=pr(t,51.6,52.4);$('ap').style.transform=`scale(${.2+.8*ap+.15*Math.sin(ap*Math.PI)})`;$('ap').style.opacity=ap;
+ // outro
+ $('outro').style.opacity=fio(t,54,54.8,59.3,60);
+ // cursor & ripples
+ const [cx,cy]=cur(t);const cv=t>7&&t<45.5?1:0;
+ $('cur').style.left=cx+'px';$('cur').style.top=(cy-0)+'px';$('cur').style.opacity=cv;
+ let r=0,rx=0,ry=0;for(const c of CLK){const d=t-c;if(d>=0&&d<.55){r=d/.55;const [x,y]=cur(c);rx=x;ry=y}}
+ const rp=$('rip');rp.style.opacity=r?1-r:0;rp.style.left=(rx-10)+'px';rp.style.top=(ry-10)+'px';rp.style.transform=`scale(${1+r*3})`;
+}
+window.render=render;render(0);
+</script></body></html>
